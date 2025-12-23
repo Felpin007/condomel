@@ -1,0 +1,281 @@
+/* layout.css - Layout, grids, and main content structure */
+
+main {
+    padding-top: 0px;
+    max-width: 1200px;
+    /* Wider container */
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    /* More padding */
+    background-image: url('../img/padrao.png');
+    background-repeat: repeat;
+    background-size: 400px;
+    border-radius: 0 0 50% 50% / 0 0 60px 60px;
+    padding-bottom: 6rem;
+}
+
+/* Offset fixed navbar on all non-home pages */
+body:not(.home) main {
+    margin-top: 80px;
+}
+
+.hero {
+    background-color: var(--card-bg);
+    border-radius: 24px;
+    /* More rounded */
+    padding: 4rem 3rem;
+    /* More breathing room */
+    margin-bottom: 4rem;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+    /* Softer, deeper shadow */
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    text-align: center;
+    border: 2px solid var(--title-color);
+    /* Subtle border */
+}
+
+.hero:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    opacity: 0.08;
+}
+
+/* Bee-themed hero variant */
+.hero.hero-bees::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../img/Abelhinha_sem_ferrao.png'), url('../img/Abelhinha_sem_ferrao.png');
+    background-repeat: no-repeat, no-repeat;
+    background-position: right -30px top -20px, left -40px bottom -20px;
+    background-size: 220px, 180px;
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+/* Honeycomb (hexagon) pattern for home hero */
+.hero.hero-honeycomb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* Base cell size of the hexagon grid */
+    --s: 28px;
+    /* Subtle honeycomb using layered linear-gradients */
+    background:
+        linear-gradient(30deg, rgba(255, 179, 0, 0.15) 12%, transparent 12.5% 87.5%, rgba(255, 179, 0, 0.15) 88%, rgba(255, 179, 0, 0.15)) 0 0/ calc(var(--s) * 3.464) calc(var(--s) * 6),
+        linear-gradient(150deg, rgba(255, 179, 0, 0.15) 12%, transparent 12.5% 87.5%, rgba(255, 179, 0, 0.15) 88%, rgba(255, 179, 0, 0.15)) 0 0/ calc(var(--s) * 3.464) calc(var(--s) * 6),
+        linear-gradient(90deg, rgba(255, 179, 0, 0.15) 12%, transparent 12.5% 87.5%, rgba(255, 179, 0, 0.15) 88%, rgba(255, 179, 0, 0.15)) 0 0/ calc(var(--s) * 3.464) calc(var(--s) * 6);
+    opacity: 0.14;
+}
+
+@media (max-width: 768px) {
+    .hero.hero-honeycomb::before {
+        --s: 18px;
+        opacity: 0.1;
+    }
+}
+
+.hero h1 {
+    color: var(--title-color);
+    font-family: var(--title-font);
+    font-size: 3rem;
+    /* Larger title */
+    margin-bottom: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.hero h2 {
+    color: var(--title-color);
+    font-family: var(--title-font);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.hero .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-color);
+    font-weight: 400;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.content {
+    background-color: var(--card-bg);
+    border-radius: 24px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+}
+
+.content-grid {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    padding: 0 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.condomeis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--title-color);
+    font-family: var(--title-font);
+    margin-bottom: 3rem;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+.quote {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #555;
+    text-align: center;
+    margin: 2.5rem 0;
+    padding: 2rem;
+    background-color: rgba(255, 179, 0, 0.05);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 0 12px 12px 0;
+    font-weight: 400;
+}
+
+/* ODS card media responsiveness */
+#ods-card {
+    text-align: center;
+}
+
+#ods-card .ods-image {
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+#ods-card .ods-button {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+.highlight {
+    background-color: rgba(255, 160, 0, 0.2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fade-in.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-in.active:hover {
+    transform: translateY(-3px);
+    transition: transform 0.3s ease;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease, max-height 0.5s ease;
+    max-height: 0;
+    overflow: hidden;
+}
+
+.hidden.show {
+    display: list-item;
+    opacity: 1;
+    max-height: 1000px;
+}
+
+.pontos-lista {
+    list-style-type: none;
+    padding: 0;
+}
+
+.pontos-lista li {
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.pontos-lista li:hover {
+    background-color: #f9f9f9;
+    padding-left: 20px;
+    transform: translateX(10px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pontos-lista li:last-child {
+    border-bottom: none;
+}
+
+#map {
+    height: 500px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    pointer-events: none;
+}
+
+#map:hover {
+    pointer-events: auto;
+}

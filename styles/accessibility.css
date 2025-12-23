@@ -1,0 +1,202 @@
+y-bar {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+#accessibility-bar button,
+#color-blind-options button {
+    margin: 0 3px;
+    padding: 6px 8px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+}
+
+#accessibility-bar button:hover,
+#color-blind-options button:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.accessibility-bar {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+.accessibility-button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    margin-left: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.accessibility-button:hover {
+    transform: scale(1.1);
+    color: var(--secondary-color);
+}
+
+/* Color blind options */
+#color-blind-options {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--primary-color);
+    padding: 10px;
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+#color-blind-options.hidden {
+    display: none;
+}
+
+#color-blind-options button {
+    background: none;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#color-blind-options button:hover {
+    background-color: var(--accent-color);
+}
+
+/* Back button default (desktop) - hidden by default, shown on mobile */
+#color-blind-options .back-button {
+    display: none;
+}
+
+#color-blind-options::-webkit-scrollbar {
+    width: 6px;
+}
+
+#color-blind-options::-webkit-scrollbar-thumb {
+    background-color: var(--accent-color);
+    border-radius: 3px;
+}
+
+#color-blind-options::-webkit-scrollbar-track {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+.navbar-menu a:focus-visible,
+.pepta-button:focus-visible,
+.ods-button:focus-visible,
+.profile-icon:focus-visible,
+.carousel-button:focus-visible,
+.scroll-to-top:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+/* Color blindness filters */
+body.color-blind-filter {
+    filter: var(--filter);
+}
+
+/* Protanopia */
+.navbar.color-blind-filter.protanopia,
+#content-wrapper.color-blind-filter.protanopia {
+    filter: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><filter id="protanopia-filter"><feColorMatrix type="matrix" values="0.567, 0.433, 0, 0, 0 0.558, 0.442, 0, 0, 0 0, 0.242, 0.758, 0, 0 0, 0, 0, 1, 0"/></filter></svg>#protanopia-filter');
+}
+
+/* Deuteranopia */
+.navbar.color-blind-filter.deuteranopia,
+#content-wrapper.color-blind-filter.deuteranopia {
+    filter: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><filter id="deuteranopia-filter"><feColorMatrix type="matrix" values="0.625, 0.375, 0, 0, 0 0.7, 0.3, 0, 0, 0 0, 0.3, 0.7, 0, 0 0, 0, 0, 1, 0"/></filter></svg>#deuteranopia-filter');
+}
+
+/* Tritanopia */
+.navbar.color-blind-filter.tritanopia,
+#content-wrapper.color-blind-filter.tritanopia {
+    filter: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><filter id="tritanopia-filter"><feColorMatrix type="matrix" values="0.95, 0.05, 0, 0, 0 0, 0.433, 0.567, 0, 0 0, 0.475, 0.525, 0, 0 0, 0, 0, 1, 0"/></filter></svg>#tritanopia-filter');
+}
+
+/* Deuteranomaly */
+.navbar.color-blind-filter.deuteranomaly,
+#content-wrapper.color-blind-filter.deuteranomaly {
+    filter: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><filter id="deuteranomaly"><feColorMatrix type="matrix" values="0.8, 0.2, 0, 0, 0 0.258, 0.742, 0, 0, 0 0, 0.142, 0.858, 0, 0 0, 0, 0, 1, 0"/></filter></svg>#deuteranomaly');
+}
+
+/* Tritanomaly */
+.navbar.color-blind-filter.tritanomaly,
+#content-wrapper.color-blind-filter.tritanomaly {
+    filter: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><filter id="tritanomaly"><feColorMatrix type="matrix" values="0.967, 0.033, 0, 0, 0 0, 0.733, 0.267, 0, 0 0, 0.183, 0.817, 0, 0 0, 0, 0, 1, 0"/></filter></svg>#tritanomaly');
+}
+
+/* Achromatopsia */
+.navbar.color-blind-filter.achromatopsia,
+#content-wrapper.color-blind-filter.achromatopsia {
+    filter: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><filter id="achromatopsia"><feColorMatrix type="matrix" values="0.299, 0.587, 0.114, 0, 0 0.299, 0.587, 0.114, 0, 0 0.299, 0.587, 0.114, 0, 0 0, 0, 0, 1, 0"/></filter></svg>#achromatopsia');
+}
+
+/* Protanomaly */
+.navbar.color-blind-filter.protanomaly,
+#content-wrapper.color-blind-filter.protanomaly {
+    filter: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><filter id="protanomaly"><feColorMatrix type="matrix" values="0.817, 0.183, 0, 0, 0 0.333, 0.667, 0, 0, 0 0, 0.125, 0.875, 0, 0 0, 0, 0, 1, 0"/></filter></svg>#protanomaly');
+}
+
+/* Achromatomaly */
+.navbar.color-blind-filter.achromatomaly,
+#content-wrapper.color-blind-filter.achromatomaly {
+    filter: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><filter id="achromatomaly"><feColorMatrix type="matrix" values="0.618, 0.320, 0.062, 0, 0 0.163, 0.775, 0.062, 0, 0 0.163, 0.320, 0.516, 0, 0 0, 0, 0, 1, 0"/></filter></svg>#achromatomaly');
+}
+
+/* High contrast mode */
+.high-contrast {
+    background-color: #000;
+    --primary-color: #050505;
+    --borda-color: #FFA000;
+    --secondary-color: #000000;
+    --accent-color: #000000;
+    color: #fff;
+    filter: grayscale(100%) brightness(50%) sepia(100%) hue-rotate(5deg) saturate(13) contrast(105%);
+    -webkit-filter: grayscale(100%) brightness(100%) sepia(100%) hue-rotate(5deg) saturate(13) contrast(105%);
+}
+
+.high-contrast *,
+.high-contrast img {  
+    background-color: inherit !important; 
+    color: inherit !important; 
+    border-color: inherit !important; 
+}
+
+.high-contrast img { 
+    opacity: 0.8;
+}
+
+/* Responsive visibility classes */
+@media screen and (min-width: 769px) {
+    .para-pc {
+        visibility: visible;
+    }
+    .para-mobile {
+        visibility: hidden;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .para-mobile {
+        visibility: visible;
+    }
+    .para-pc {
+        visibility: hidden;
+    }
+}

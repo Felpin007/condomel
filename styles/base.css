@@ -1,0 +1,85 @@
+/* base.css - Variables, reset styles, and base typography */
+
+:root {
+    --primary-color: #FFB300;
+    /* Slightly more vibrant amber */
+    --secondary-color: #FFECB3;
+    /* Softer secondary */
+    --accent-color: #E65100;
+    /* Deeper orange for better contrast */
+    --background-color: #FFFCF5;
+    /* Creamier, less yellow background */
+    --text-color: #2D3748;
+    /* Softer dark gray */
+    --card-bg: #FFFFFF;
+    --success-color: #4CAF50;
+    --error-color: #F44336;
+    --title-font: 'Cinzel', serif;
+    --title-color: #B33E00;
+    /* Rust Orange from image */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.7;
+    /* Improved line height */
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    /* Increased base font size */
+    -webkit-font-smoothing: antialiased;
+    /* Smoother fonts */
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent background scroll when mobile menu is open */
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--primary-color), var(--accent-color));
+    border-radius: 10px;
+    border: 2px solid var(--background-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(var(--accent-color), var(--primary-color));
+}
+
+/* Para Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) var(--background-color);
+}
+
+/* Usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

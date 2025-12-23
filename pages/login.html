@@ -1,0 +1,221 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Projeto Abelhas da Mata - Ribeirão Pires: Preservando Abelhas, Cultivando Futuro</title>
+        <link rel="icon" href="../img/favicon.ico" type="image/x-icon">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css" />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+        <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        <link rel="stylesheet" href="../styles/style.css">
+    </head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <img src="../img/logo.png" alt="Logo Projeto Condomel" class="logo-img para-pc">
+                Abelhas da Mata
+            </a>
+    
+            <div class="navbar-toggle" id="mobile-menu">
+                <span class="bar">&nbsp;</span>
+                <span class="bar">&nbsp;</span>
+                <span class="bar">&nbsp;</span>
+            </div>
+    
+            <ul class="navbar-menu">
+                <div class="para-mobile">
+                    <div class="profile-container">
+                        <i class="fas fa-user profile-icon" onclick="window.location.href='login.html';"></i>
+                    </div>
+                </div>
+    
+                <li><a href="sobre.html">Sobre o Projeto</a></li>
+                <li><a href="biblio.html">Biblioteca</a></li>
+
+                <li><a href="comunidade.html">Comunidade</a></li>
+
+                <div id="accessibility-bar">
+                    <button id="increase-font" title="Aumentar tamanho da fonte">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button id="decrease-font" title="Diminuir tamanho da fonte">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button id="high-contrast" title="Alto contraste">
+                        <i class="fas fa-adjust"></i>
+                    </button>
+                    <button id="color-blind-toggle" title="Opções de daltonismo">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+    
+                <div id="color-blind-options" class="hidden">
+                    <button data-filter="protanopia">Protanopia</button>
+                    <button data-filter="protanomaly">Protanomalia</button>
+                    <button data-filter="deuteranopia">Deuteranopia</button>
+                    <button data-filter="deuteranomaly">Deuteranomalia</button>
+                    <button data-filter="tritanopia">Tritanopia</button>
+                    <button data-filter="tritanomaly">Tritanomalia</button>
+                    <button data-filter="achromatopsia">Acromatopsia</button>
+                    <button data-filter="achromatomaly">Acromatopsia Parcial</button>
+                    <button data-filter="normal">Visão Normal</button>
+                </div>
+    
+                <div class="para-pc">
+                    <div class="profile-container">
+                        <i class="fas fa-user profile-icon" onclick="window.location.href='login.html';"></i>
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="content-wrapper" id="content-wrapper">
+
+        <main>
+            <section class="auth-section">
+                <div class="auth-container" data-aos="fade-up" data-aos-duration="800">
+                    <div class="auth-tabs" data-aos="fade-up" data-aos-delay="200">
+                        <button class="auth-tab active" data-target="login">Login</button>
+                        <button class="auth-tab" data-target="register">Registrar</button>
+                    </div>
+                    <div class="auth-content">
+                        <form id="login" class="auth-form active">
+                            <h2>Login</h2>
+                            <input type="email" placeholder="Email" required>
+                            <input type="password" placeholder="Senha" required>
+                            <button type="submit">Entrar</button>
+                        </form>
+                        <form id="register" class="auth-form">
+                            <h2>Registrar</h2>
+                            <input type="text" placeholder="Nome" required>
+                            <input type="email" placeholder="Email" required>
+                            <input type="password" placeholder="Senha" required>
+                            <button type="submit">Registrar</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>Contato</h3>
+                        <p>Email: contato@projetoabelhasdamata.com</p>
+                        <p>Telefone: (11) 1234-5678</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Links Rápidos</h3>
+                        <ul>
+                            <li><a href="/sobre">Sobre o Projeto</a></li>
+                            <li><a href="/comunidade">Comunidade</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Redes Sociais</h3>
+                        <div class="social-icons">
+                            <a href="#" aria-label="Facebook">
+                                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="Instagram">
+                                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="Twitter">
+                                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Projeto Abelhas da mata. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="scroll fixed-position" id="scroll">
+        <div class="scroll-to-top" id="scrollToTop">
+            <i class="fas fa-chevron-up"></i>
+        </div>
+    </div>
+
+    <div class="libras" id="libras">
+        <div vw class="enabled">
+            <div vw-access-button class="active"></div>
+            <div vw-plugin-wrapper>
+                <div class="vw-plugin-top-wrapper"></div>
+            </div>
+        </div>
+    </div>
+
+
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 800,
+        easing: 'ease-out',
+        once: true,
+        offset: 50,
+        delay: 0
+    });
+</script>
+<script src="../utils/accessibility.js"></script>
+<script src="../utils/menu-mobile.js"></script> 
+<script src="../components/login/change-form.js"></script>
+
+<script>
+    const highContrastButton = document.getElementById('high-contrast');
+    const contentWrapper = document.getElementById('content-wrapper');
+    const navbar = document.getElementById('navbar');
+    const libras_scroll = document.getElementById('scroll');
+    const libras = document.getElementById('libras');
+
+
+    highContrastButton.addEventListener('click', () => {
+        contentWrapper.classList.toggle('high-contrast');
+        navbar.classList.toggle('high-contrast');
+        libras_scroll.classList.toggle('high-contrast')
+        libras.classList.toggle('high-contrast')
+        libras_scroll.style.position = 'fixed';
+        libras.style.position = 'fixed';
+
+        const elements = document.querySelectorAll('.hero, .card, .pepta-section, main, footer, .scroll-to-top, nav, .bar, .auth-content, .auth-tabs, .navbar high-contrast, .navbar-container');
+
+        elements.forEach(element => {
+            if (element.style.border && element.style.borderRadius) {
+                element.style.border = '';
+                element.style.borderRadius = '';
+            } else {
+                element.style.border = '1px solid var(--borda-color)';
+                element.style.borderRadius = '10px'; 
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

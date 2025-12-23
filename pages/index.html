@@ -1,0 +1,415 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Abelhas da Mata - Ribeirão Pires: Preservando Abelhas, Cultivando Futuro</title>
+    <link rel="icon" href="../img/favicon.ico" type="image/x-icon">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/style.css">
+
+
+</head>
+
+<body class="home">
+
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Navegação principal">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <img src="../img/logo.png" alt="Logo Projeto Condomel" class="logo-img para-pc">
+                Abelhas da Mata
+            </a>
+
+            <button class="navbar-toggle" id="mobile-menu" type="button" aria-controls="navbar-menu"
+                aria-expanded="false" aria-label="Abrir menu">
+                <span class="bar">&nbsp;</span>
+                <span class="bar">&nbsp;</span>
+                <span class="bar">&nbsp;</span>
+            </button>
+
+            <ul class="navbar-menu" id="navbar-menu">
+                <div class="para-mobile">
+                    <div class="profile-container">
+                        <i class="fas fa-user profile-icon" onclick="window.location.href='login.html';"></i>
+                    </div>
+                </div>
+
+                <li><a href="sobre.html">Sobre o Projeto</a></li>
+                <li><a href="biblio.html">Biblioteca</a></li>
+
+                <li><a href="comunidade.html">Comunidade</a></li>
+
+                <div id="accessibility-bar">
+                    <button id="increase-font" title="Aumentar tamanho da fonte">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button id="decrease-font" title="Diminuir tamanho da fonte">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button id="high-contrast" title="Alto contraste">
+                        <i class="fas fa-adjust"></i>
+                    </button>
+                    <button id="color-blind-toggle" title="Opções de daltonismo">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+
+                <div id="color-blind-options" class="hidden">
+                    <button data-filter="protanopia">Protanopia</button>
+                    <button data-filter="protanomaly">Protanomalia</button>
+                    <button data-filter="deuteranopia">Deuteranopia</button>
+                    <button data-filter="deuteranomaly">Deuteranomalia</button>
+                    <button data-filter="tritanopia">Tritanopia</button>
+                    <button data-filter="tritanomaly">Tritanomalia</button>
+                    <button data-filter="normal">Visão Normal</button>
+                </div>
+
+                <div class="para-pc">
+                    <div class="profile-container">
+                        <i class="fas fa-user profile-icon" onclick="window.location.href='login.html';"></i>
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+
+    <div class="content-wrapper" id="content-wrapper">
+
+        <section class="hero hero-custom-home" data-aos="fade-up" data-aos-duration="800">
+            <div class="hero-content">
+                <h1 data-aos="fade-up" data-aos-delay="200">Projeto Abelhas da Mata</h1>
+                <p data-aos="fade-up" data-aos-delay="400">Preservando Abelhas, Cultivando Futuro em Ribeirão Pires</p>
+            </div>
+        </section>
+
+        <main>
+            <section class="hero hero-honeycomb" data-aos="fade-up" data-aos-duration="600">
+                <h2 data-aos="fade-up" data-aos-delay="100"><i class="fas fa-bee icon"></i>Abelhas da Mata: Guardiãs da
+                    Biodiversidade</h2>
+                <p data-aos="fade-up" data-aos-delay="200">Reconhecendo a importância crucial dos polinizadores para o
+                    meio ambiente, Ribeirão Pires assume um papel de destaque na conservação ambiental com o projeto
+                    "Abelhas da Mata". Essa iniciativa, implementada pela Prefeitura, visa fortalecer o ecossistema
+                    local através da instalação de abrigos para abelhas nativas sem ferrão em áreas estratégicas da
+                    cidade. A proteção desses insetos, além de promover a polinização e garantir a continuidade da flora
+                    local, contribui para a saúde do meio ambiente como um todo.</p>
+                <p class="quote" data-aos="fade-up" data-aos-delay="300">"Se as abelhas desaparecerem da face da Terra,
+                    a humanidade terá apenas mais quatro anos de existência." - Albert Einstein</p>
+                <div class="botao" data-aos="fade-up" data-aos-delay="400">
+                    <a href="https://moure.cria.org.br/" target="_blank" class="pepta-button" id="moure">
+                        <i class="fas fa-book-open icon"></i> Catálogo Moure
+                    </a>
+                    <a href="https://abelha.org.br/" target="_blank" class="ods-button">
+                        Site da A.B.E.L.H.A.
+                    </a>
+                </div>
+            </section>
+            <section class="card" id="ods-card" data-aos="fade-up" data-aos-duration="600">
+                <h3 data-aos="fade-up" data-aos-delay="100"><i class="fas fa-globe icon"></i>Compromisso com os
+                    Objetivos de Desenvolvimento Sustentável</h3>
+                <p data-aos="fade-up" data-aos-delay="200">O Projeto Abelhas da Mata está alinhado com os Objetivos de
+                    Desenvolvimento Sustentável (ODSs) da ONU. Nosso trabalho contribui para a promoção de um mundo mais
+                    sustentável e justo, garantindo a preservação da biodiversidade e a educação ambiental.</p>
+                <img src="../img/ods/odssssss.png" alt="ODSs" class="ods-image" data-aos="fade-up" data-aos-delay="300">
+                <a href="https://brasil.un.org/pt-br/sdgs" target="_blank" class="ods-button" data-aos="fade-up"
+                    data-aos-delay="400">
+                    <i class="fas fa-globe icon"></i> Saiba mais sobre os ODSs
+                </a>
+
+
+            </section>
+
+
+
+            <h3 class="section-title" data-aos="fade-up" data-aos-duration="600">Pilares do Projeto</h3>
+
+            <div class="content-grid">
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <h3><i class="fas fa-info-circle icon"></i>Sobre o Projeto</h3>
+                    <p>O projeto "Abelhas da Mata" é uma iniciativa revolucionária que propõe a criação de pequenos
+                        "condomínios" de abelhas nativas e sem ferrão, distribuídos estrategicamente pela cidade.
+                        Atualmente, cerca de <span class="highlight">80 mil abelhas</span> habitam os 14 Meliponários
+                        instalados, formando uma rede vital para a manutenção da biodiversidade local.</p>
+                    <p>Cada condomínio é cuidadosamente projetado para oferecer o habitat ideal para diferentes espécies
+                        de abelhas, garantindo sua proliferação e bem-estar. Esta abordagem inovadora não apenas protege
+                        as abelhas, mas também cria um laboratório vivo para pesquisas e educação ambiental.</p>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <h3><i class="fas fa-leaf icon"></i>Impacto Ecológico</h3>
+                    <p>As abelhas desempenham um papel crucial na reprodução de plantas e na manutenção da diversidade
+                        de espécies vegetais. Estima-se que <span class="highlight">mais de 75% das culturas alimentares
+                            globais</span> dependem, em algum grau, da polinização realizada por insetos, principalmente
+                        abelhas.</p>
+                    <p>O Projeto Abelhas da Mata contribui significativamente para a preservação da biodiversidade
+                        local, garantindo a polinização de espécies nativas e cultivadas. Isso não apenas mantém o
+                        equilíbrio ecológico, mas também assegura a produção de alimentos e a saúde dos ecossistemas
+                        urbanos e rurais de Ribeirão Pires.</p>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="300">
+                    <h3><i class="fas fa-graduation-cap icon"></i>Educação Ambiental</h3>
+                    <p>O projeto "Abelhas da Mata" também serve como um projeto de educação ambiental. A iniciativa
+                        inclui atividades educativas em parceria com escolas e comunidades, visando conscientizar sobre
+                        a importância das abelhas para a polinização e a biodiversidade.
+
+                        Essas ações promovem o aprendizado sobre o papel ecológico das abelhas, incentivando uma maior
+                        responsabilidade ambiental entre os moradores. Assim, o projeto não apenas protege as abelhas
+                        nativas, mas também engaja a comunidade em práticas sustentáveis.</p>
+                </div>
+            </div>
+
+
+            <section class="card" data-aos="fade-up" data-aos-duration="600">
+                <h3 data-aos="fade-up" data-aos-delay="100"><i class="fas fa-map-marked-alt icon"></i>Circuito das
+                    Abelhas: Uma Rede de Vida</h3>
+                <p data-aos="fade-up" data-aos-delay="200">Explore o mapa interativo abaixo para descobrir a localização
+                    dos 14 Meliponários de abelhas espalhados por Ribeirão Pires. Cada ponto representa um oásis de
+                    biodiversidade, contribuindo para a saúde ecológica de nossa cidade.</p>
+                <div id="map" data-aos="fade-up" data-aos-delay="300"></div>
+            </section>
+
+            <section class="card" style="margin-top: 4rem;" data-aos="fade-up" data-aos-duration="600">
+                <h3 data-aos="fade-up" data-aos-delay="100"><i class="fas fa-list-ul icon"></i>Pontos do Circuito das
+                    Abelhas: Uma Jornada de Descobertas</h3>
+                <p data-aos="fade-up" data-aos-delay="200">Cada ponto do Circuito das Abelhas é uma oportunidade única
+                    de aprendizado e conexão com a natureza. Descubra a localização de cada condomínio e planeje sua
+                    visita para uma experiência enriquecedora.</p>
+                <ul class="pontos-lista" id="pontos-lista" data-aos="fade-up" data-aos-delay="300"></ul>
+            </section>
+
+            <section class="pepta-section" data-aos="fade-up" data-aos-duration="600">
+                <h3 data-aos="fade-up" data-aos-delay="100"><i class="fas fa-graduation-cap icon"></i>PEPTA: Programa de
+                    Educação Patrimonial, Turística e Ambiental</h3>
+                <p data-aos="fade-up" data-aos-delay="200">O PEPTA é uma iniciativa inovadora que une esforços do
+                    Patrimônio Cultural, Turismo e Meio Ambiente para proporcionar uma experiência pedagógica única aos
+                    estudantes de Ribeirão Pires.</p>
+
+                <div class="pepta-highlights">
+                    <div class="highlight-item" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-tree icon"></i>
+                        <h4>Educação Ambiental</h4>
+                        <p>Lei 5.303/2009</p>
+                    </div>
+                    <div class="highlight-item" data-aos="fade-up" data-aos-delay="450">
+                        <i class="fas fa-city icon"></i>
+                        <h4>Plano Diretor</h4>
+                        <p>Lei Municipal 5.907/2014</p>
+                    </div>
+                    <div class="highlight-item" data-aos="fade-up" data-aos-delay="600">
+                        <i class="fas fa-landmark icon"></i>
+                        <h4>Patrimônio Cultural e Natural</h4>
+                        <p>Lei Municipal 6.227/2018</p>
+                    </div>
+                    <div class="highlight-item" data-aos="fade-up" data-aos-delay="750">
+                        <i class="fas fa-suitcase icon"></i>
+                        <h4>Turismo Educativo</h4>
+                        <p>Lei Municipal 6.422/2019</p>
+                    </div>
+                </div>
+
+                <p class="pepta-quote">"Professores, vocês são nossos maiores aliados nesta missão de educar e
+                    inspirar!"</p>
+
+                <p>O PEPTA está alinhado com a Agenda 2030 da ONU, promovendo educação de qualidade e desenvolvimento
+                    sustentável.</p>
+
+                <div class="ods-carousel">
+                    <button class="carousel-button prev" onclick="prevSlide()">&#10094;</button>
+                    <div class="carousel-images">
+                        <img src="../img/ods/ods1.png" alt="ODS 1: Erradicação da Pobreza">
+                        <img src="../img/ods/ods2.png" alt="ODS 2: Fome Zero e Agricultura Sustentável">
+                        <img src="../img/ods/ods3.png" alt="ODS 3: Saúde e Bem-Estar">
+                        <img src="../img/ods/ods4.png" alt="ODS 4: Água Limpa e Saneamento">
+                        <img src="../img/ods/ods5.png" alt="ODS 5: Igualdade de Gênero">
+                        <img src="../img/ods/ods6.png" alt="ODS 6: Meio Ambiente Sustentável">
+                        <img src="../img/ods/ods7.png" alt="ODS 7: Energia Limpa e Acessível">
+                        <img src="../img/ods/ods8.png" alt="ODS 8: Trabalho Decente e Crescimento Econômico">
+                        <img src="../img/ods/ods9.png" alt="ODS 9: Indústria, Inovação e Infraestrutura">
+                        <img src="../img/ods/ods10.png" alt="ODS 10: Redução das Desigualdades">
+                        <img src="../img/ods/ods11.png" alt="ODS 11: Cidades e Comunidades Sustentáveis">
+                        <img src="../img/ods/ods12.png" alt="ODS 12: Produção e Consumo Responsáveis">
+                        <img src="../img/ods/ods13.png" alt="ODS 13: Ação Urgente pela Mudança Climática">
+                        <img src="../img/ods/ods14.png" alt="ODS 14: Vida Submarina">
+                        <img src="../img/ods/ods15.png" alt="ODS 15: Vida na Terra">
+                        <img src="../img/ods/ods16.png" alt="ODS 16: Paz, Justiça e Construções Institucionais">
+                        <img src="../img/ods/ods17.png" alt="ODS 17: Parcerias para o Desenvolvimento Sustentável">
+                    </div>
+                    <button class="carousel-button next" onclick="nextSlide()">&#10095;</button>
+                </div>
+
+
+                <div class="pepta-buttons-container">
+                    <a href="https://turismoribeiraopires.com.br/pepta/" class="pepta-button">
+                        <i class="fas fa-calendar-alt icon"></i>Agende sua Visita ao PEPTA
+                    </a>
+                    <a href="https://brasil.un.org/pt-br/sdgs" target="_blank" class="pepta-button" id="pao">
+                        <i class="fas fa-globe icon"></i> Saiba mais sobre os ODSs
+                    </a>
+                </div>
+
+            </section>
+
+            <section class="card help-section" style="margin-top: 2.5rem;" data-aos="fade-up" data-aos-duration="600">
+                <h3 data-aos="fade-up" data-aos-delay="100" style="text-align: center;"><i
+                        class="fas fa-hands-helping icon"></i>Como Você Pode Ajudar</h3>
+                <p class="help-intro" data-aos="fade-up" data-aos-delay="200">A preservação das abelhas é uma
+                    responsabilidade coletiva. Descubra como fazer a diferença:</p>
+                <div class="help-grid">
+                    <div class="help-item" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-seedling help-icon"></i>
+                        <h4>Plante Flores Nativas</h4>
+                        <p>Cultive flores nativas em seu jardim ou varanda para fornecer alimento às abelhas</p>
+                    </div>
+                    <div class="help-item" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-ban help-icon"></i>
+                        <h4>Evite Agrotóxicos</h4>
+                        <p>Reduza ou elimine o uso de defensivos agrícolas que prejudicam os polinizadores</p>
+                    </div>
+                    <div class="help-item" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-graduation-cap help-icon"></i>
+                        <h4>Educação Ambiental</h4>
+                        <p>Participe de programas educativos e compartilhe conhecimento sobre conservação</p>
+                    </div>
+                    <div class="help-item" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-heart help-icon"></i>
+                        <h4>Apoie Iniciativas</h4>
+                        <p>Contribua com projetos locais de conservação e proteção das abelhas nativas</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>Contato</h3>
+                        <p>Email: contato@projetoabelhasdamata.com</p>
+                        <p>Telefone: (11) 1234-5678</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Links Rápidos</h3>
+                        <ul>
+                            <li><a href="/sobre">Sobre o Projeto</a></li>
+                            <li><a href="/comunidade">Comunidade</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Redes Sociais</h3>
+                        <div class="social-icons">
+                            <a href="#" aria-label="Facebook">
+                                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="Instagram">
+                                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="Twitter">
+                                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Projeto Abelhas da mata. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="scroll fixed-position" id="scroll">
+        <div class="scroll-to-top" id="scrollToTop" role="button" aria-label="Voltar ao topo" tabindex="0"
+            aria-hidden="true">
+            <i class="fas fa-chevron-up"></i>
+        </div>
+    </div>
+
+    <div class="libras" id="libras">
+        <div vw class="enabled">
+            <div vw-access-button class="active"></div>
+            <div vw-plugin-wrapper>
+                <div class="vw-plugin-top-wrapper"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.carousel-images img');
+            const offset = -index * 120;
+
+            if (offset < -600) {
+                currentSlide = 0;
+            }
+            else if (offset > 620) {
+                currentSlide = 5;
+            }
+            else {
+                currentSlide = index;
+            }
+
+            const finalOffset = -currentSlide * 120;
+            document.querySelector('.carousel-images').style.transform = `translateX(${finalOffset}px)`;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+    </script>
+
+
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out',
+            once: true,
+            offset: 50,
+            delay: 0
+        });
+    </script>
+    <script src="../utils/accessibility.js"></script>
+    <script src="../utils/script.js"></script>
+    <script src="../utils/menu-mobile.js"></script>
+    <script src="../utils/scroll.js"></script>
+
+</body>
+
+</html>

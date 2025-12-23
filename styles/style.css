@@ -1,0 +1,12 @@
+/* style.css - Main stylesheet importing all modular CSS files */
+
+/* Import all modular CSS files */
+@import url('./base.css');
+@import url('./navigation.css');
+@import url('./layout.css');
+@import url('./components.css');
+@import url('./accessibility.css');
+@import url('./animations.css');
+@import url('./ux-improvements.css');
+@import url('./responsive.css');
+@import url('./hero-custom.css');

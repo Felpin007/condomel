@@ -1,0 +1,384 @@
+html,
+body {
+    height: auto;
+    overflow-x: hidden;
+}
+
+/* Mantém consistência com o layout global */
+#content-wrapper {
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+/* Main específico da página de postagem */
+main {
+    width: 100%;
+    padding: 90px 1rem 1rem;
+    /* Ajustado para garantir que não fique colado na navbar */
+    min-height: calc(100vh - 60px);
+    box-sizing: border-box;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    /* Alinha ao topo em vez de centralizar verticalmente */
+    background: transparent;
+    background-image: none;
+    border-radius: 0;
+}
+
+/* Seção de upload ocupa largura total do main */
+.upload-section {
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.upload-container {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Remove qualquer pseudo-decorativo herdado */
+.upload-section::after {
+    display: none;
+}
+
+/* Form principal mais compacto */
+#photo-upload-form {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    /* Reduzido */
+    padding: 1.5rem 2rem;
+    /* Bastante reduzido */
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 1000px;
+    /* Um pouco mais estreito para leitura */
+    box-sizing: border-box;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    /* Coluna da direita mais larga para caber 2 inputs lado a lado bem */
+    gap: 1.5rem;
+    /* Reduzido gap */
+    align-items: flex-start;
+    border: 1px solid rgba(255, 179, 0, 0.1);
+}
+
+.upload-container>h2 {
+    color: var(--accent-color);
+    margin: 0 0 1rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+/* Barra superior temática sutil */
+#photo-upload-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    /* Mais fina */
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+/* Título do formulário */
+#photo-upload-form h2 {
+    grid-column: 1 / -1;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    /* Reduzido */
+    font-size: 1.5rem;
+    /* Reduzido */
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 0.5rem;
+    /* Reduzido */
+    text-align: center;
+}
+
+#photo-upload-form h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+/* Coluna da esquerda (Upload + Descrição) */
+.form-column-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    /* Reduzido */
+}
+
+/* Coluna da direita (Campos de texto) */
+.form-column-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem 1rem;
+    /* Reduzido gap vertical e horizontal */
+}
+
+/* Cada "field" da direita */
+.form-column-right .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    /* Reduzido */
+}
+
+/* Upload ocupa toda a largura da coluna esquerda */
+.field-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+/* Descrição ocupa toda a largura da coluna esquerda */
+.field-description {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.field-full {
+    grid-column: 1 / -1;
+}
+
+#photo-upload-form label {
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 0.85rem;
+    /* Reduzido */
+    display: block;
+    margin-left: 0.2rem;
+}
+
+/* Campo de upload destacado */
+#photo-upload-form input[type="file"] {
+    border: 2px dashed #e0e0e0;
+    padding: 1rem;
+    /* Reduzido drasticamente */
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    position: relative;
+    background-color: #fafafa;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+#photo-upload-form input[type="file"]:hover {
+    border-color: var(--primary-color);
+    background-color: #fffbf0;
+}
+
+#photo-upload-form input[type="file"]::file-selector-button {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: #ffffff;
+    padding: 0.4rem 1rem;
+    /* Reduzido */
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(255, 111, 0, 0.2);
+}
+
+#photo-upload-form input[type="file"]::file-selector-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(255, 111, 0, 0.3);
+}
+
+/* Campos de texto, textarea e select */
+#photo-upload-form input[type="text"],
+#photo-upload-form textarea,
+#photo-upload-form select,
+#photo-upload-form input[type="date"] {
+    width: 100%;
+    padding: 0.5rem 0.8rem;
+    /* Reduzido padding interno */
+    border: 1px solid #ddd;
+    /* Borda mais fina */
+    border-radius: 8px;
+    /* Menos arredondado para economizar espaço visual */
+    background-color: #fcfcfc;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    /* Fonte menor */
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+    height: 38px;
+    /* Altura fixa para inputs de linha única */
+}
+
+#photo-upload-form select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1em;
+    padding-right: 2rem;
+    cursor: pointer;
+}
+
+#photo-upload-form input:focus,
+#photo-upload-form textarea:focus,
+#photo-upload-form select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(255, 111, 0, 0.1);
+    background-color: #ffffff;
+}
+
+#photo-upload-form textarea {
+    resize: vertical;
+    min-height: 80px;
+    /* Reduzido */
+    height: auto;
+    line-height: 1.4;
+}
+
+/* Botão de envio */
+#photo-upload-form button[type="submit"] {
+    grid-column: 1 / -1;
+    /* Ocupa largura total no final */
+    justify-self: center;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: #ffffff;
+    padding: 0.7rem 2.5rem;
+    /* Reduzido */
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: auto;
+    min-width: 180px;
+    margin-top: 0.5rem;
+    /* Reduzido */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 10px rgba(255, 111, 0, 0.2);
+}
+
+#photo-upload-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 111, 0, 0.3);
+}
+
+#photo-upload-form button:active {
+    transform: translateY(-1px);
+}
+
+/* Ícones nos inputs */
+#location {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23FF6F00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1em;
+    padding-right: 2rem;
+}
+
+#camera {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23FF6F00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1em;
+    padding-right: 2rem;
+}
+
+#photo-date::-webkit-calendar-picker-indicator {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23FF6F00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");
+    padding: 0.2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#photo-date::-webkit-calendar-picker-indicator:hover {
+    transform: scale(1.1);
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    #photo-upload-form {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .form-column-right {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 80px 1rem 1rem;
+    }
+
+    #photo-upload-form {
+        padding: 1.2rem;
+        border-radius: 12px;
+    }
+
+    #photo-upload-form h2 {
+        font-size: 1.3rem;
+    }
+
+    .form-column-right {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    #photo-upload-form button[type="submit"] {
+        width: 100%;
+        padding: 0.8rem;
+    }
+}
+
+@keyframes loading {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+#photo-upload-form button.loading {
+    background-size: 200% 200%;
+    animation: loading 2s ease infinite;
+    pointer-events: none;
+    opacity: 0.8;
+}

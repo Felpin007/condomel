@@ -1,0 +1,93 @@
+/* Custom Hero for Home Page */
+.hero-custom-home {
+    position: relative;
+    /* background-image moved to ::before for filtering */
+    padding: 6rem 2rem;
+    margin-bottom: 3rem;
+    border-radius: 0 0 50% 50% / 0 0 60px 60px;
+    /* Rounded bottom corners like a modern app header */
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    /* Ensure it has some height */
+}
+
+.hero-custom-home::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../img/honeycomb_hero.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: saturate(1.1) contrast(1.05);
+    /* Boost vividness significantly */
+    z-index: 0;
+}
+
+.hero-custom-home::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.0));
+    /* Extremely subtle overlay */
+    z-index: 1;
+}
+
+.hero-custom-home .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.92);
+    /* High opacity for contrast with orange text */
+    backdrop-filter: blur(8px);
+    padding: 2rem 3rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.hero-custom-home h1 {
+    font-family: var(--title-font);
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: none;
+    color: var(--title-color);
+    line-height: 1.2;
+}
+
+.hero-custom-home p {
+    font-size: 1.5rem;
+    font-weight: 500;
+    opacity: 0.95;
+    color: #4A5568;
+    /* Dark gray for readability on white */
+}
+
+@media (max-width: 768px) {
+    .hero-custom-home {
+        padding: 4rem 1rem;
+        min-height: 300px;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .hero-custom-home h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-custom-home p {
+        font-size: 1.1rem;
+    }
+
+    .hero-custom-home .hero-content {
+        padding: 1.5rem;
+        width: 90%;
+    }
+}
