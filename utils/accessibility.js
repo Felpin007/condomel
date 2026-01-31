@@ -51,17 +51,50 @@
 
     /* ALTO CONTRASTE */
     if (highContrastBtn) {
+        const navbar = document.getElementById('navbar');
+        const contentWrapper = document.getElementById('content-wrapper');
+
         highContrastBtn.addEventListener('click', () => {
             body.classList.toggle('high-contrast');
+            if (navbar) navbar.classList.toggle('high-contrast');
+            if (contentWrapper) contentWrapper.classList.toggle('high-contrast');
+
+            // Componentes extras (VLibras e Scroll)
+            const scroll = document.getElementById('scroll');
+            const libras = document.getElementById('libras');
+            if (scroll) {
+                scroll.classList.toggle('high-contrast');
+                scroll.style.position = 'fixed';
+            }
+            if (libras) {
+                libras.classList.toggle('high-contrast');
+                libras.style.position = 'fixed';
+            }
+
+            // Adiciona bordas para melhor visibilidade em alto contraste
+            const elements = document.querySelectorAll('.hero, .card, .pepta-section, main, footer, .scroll-to-top, nav, .bar, .auth-content, .auth-tabs, .bee-card, .content, .search-bar');
+            elements.forEach(element => {
+                if (element.style.border) {
+                    element.style.border = '';
+                    element.style.borderRadius = '';
+                } else {
+                    element.style.border = '1px solid var(--borda-color, #FFA000)';
+                    element.style.borderRadius = '10px';
+                }
+            });
         });
     }
 
     /* DALTONISMO */
     if (colorBlindToggleBtn && colorBlindOptions) {
+        const navbar = document.getElementById('navbar');
+        const contentWrapper = document.getElementById('content-wrapper');
+        const filters = ['protanopia', 'protanomaly', 'deuteranopia', 'deuteranomaly', 'tritanopia', 'tritanomaly', 'achromatopsia', 'achromatomaly'];
+
         // Abre/fecha menu
         colorBlindToggleBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            colorBlindOptions.classList.toggle('show');
+            colorBlindOptions.classList.toggle('hidden');
         });
 
         // Aplica filtro
@@ -71,14 +104,22 @@
 
             const filter = btn.getAttribute('data-filter');
 
-            // remove filtro atual
-            body.removeAttribute('data-color-filter');
+            // remove filtro atual de todos os elementos necessários
+            [navbar, contentWrapper].forEach(el => {
+                if (el) {
+                    el.classList.remove('color-blind-filter', ...filters);
+                }
+            });
 
             if (filter && filter !== 'normal') {
-                body.setAttribute('data-color-filter', filter);
+                [navbar, contentWrapper].forEach(el => {
+                    if (el) {
+                        el.classList.add('color-blind-filter', filter);
+                    }
+                });
             }
 
-            colorBlindOptions.classList.remove('show');
+            colorBlindOptions.classList.add('hidden');
         });
 
         // Fecha ao clicar fora
@@ -86,7 +127,7 @@
             if (!colorBlindOptions.contains(e.target) &&
                 e.target !== colorBlindToggleBtn &&
                 !colorBlindToggleBtn.contains(e.target)) {
-                colorBlindOptions.classList.remove('show');
+                colorBlindOptions.classList.add('hidden');
             }
         });
     }

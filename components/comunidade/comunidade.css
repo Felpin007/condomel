@@ -30,19 +30,14 @@
     text-align: center;
     color: white;
     overflow: hidden;
-    background: url('../../img/honeycomb_hero_community.png') no-repeat center center;
+    background: url('../../img/thumb-teste3.webp') no-repeat center center;
     background-size: cover;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 400px;
     margin-top: 0;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 100' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 L1000,0 L1000,85 Q750,100 500,85 Q250,70 0,85 Z' fill='black'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 100' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 L1000,0 L1000,85 Q750,100 500,85 Q250,70 0,85 Z' fill='black'/%3E%3C/svg%3E");
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
+    border-radius: 0 0 40px 40px;
 }
 
 .hero-community::before {
@@ -57,20 +52,9 @@
     z-index: 1;
 }
 
-/* Elementos decorativos de abelhas */
+/* Decorative bees removed as requested */
 .hero-community::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url('../../img/Abelhinha_sem_ferrao.png'), url('../../img/Abelhinha_sem_ferrao.png');
-    background-repeat: no-repeat;
-    background-position: 5% 10%, 95% 90%;
-    background-size: 150px, 180px;
-    opacity: 0.15;
-    filter: brightness(0) invert(1);
-    /* Silhueta branca */
-    pointer-events: none;
-    z-index: 1;
+    display: none;
 }
 
 .hero-community .hero-content {
@@ -143,38 +127,9 @@
     /* ajuste conforme a altura do header */
 }
 
+/* Decorative bees removed from community hero */
 .community-page .hero.hero-bees::before {
-    /* Mais camadas de abelhas só na comunidade */
-    background-image:
-        url('../../img/Abelhinha_sem_ferrao.png'),
-        url('../../img/Abelhinha_sem_ferrao.png'),
-        url('../../img/Abelhinha_sem_ferrao.png'),
-        url('../../img/Abelhinha_sem_ferrao.png'),
-        url('../../img/Abelhinha_sem_ferrao.png'),
-        url('../../img/Abelhinha_sem_ferrao.png'),
-        url('../../img/Abelhinha_sem_ferrao.png'),
-        url('../../img/Abelhinha_sem_ferrao.png');
-    background-repeat: no-repeat;
-    /* Distribuição orgânica irregular (sem simetria e sem aglomeração) */
-    background-position:
-        -5% 14%,
-        /* levemente fora à ESQ topo */
-        98% 18%,
-        /* encostando à DIR topo */
-        6% 92%,
-        /* ESQ base */
-        101% 84%,
-        /* levemente fora à DIR base */
-        23% 29%,
-        /* miolo alto ESQ */
-        68% 37%,
-        /* miolo alto DIR */
-        31% 61%,
-        /* miolo baixo ESQ */
-        72% 66%;
-    /* miolo baixo DIR */
-    background-size: 76px, 64px, 60px, 62px, 52px, 48px, 46px, 44px;
-    opacity: 0.15;
+    display: none;
 }
 
 /* Ajusta cores do título/subtítulo neste hero em card */
@@ -223,70 +178,113 @@
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2.5rem;
+    padding: 2rem 0;
 }
 
 .bee-card {
     background: var(--card-bg);
-    border-radius: 16px;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
     cursor: pointer;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.bee-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.6) 100%);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
 }
 
 .bee-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
-    border-color: rgba(255, 160, 0, 0.35);
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+    border-color: var(--primary-color);
+}
+
+.bee-card:hover::before {
+    opacity: 1;
 }
 
 .bee-card:focus-visible {
-    outline: 3px solid rgba(255, 160, 0, 0.35);
+    outline: 3px solid var(--primary-color);
     outline-offset: 2px;
 }
 
 .bee-card img {
     width: 100%;
-    height: clamp(160px, 28vw, 220px);
+    height: 250px;
     object-fit: cover;
     display: block;
-    transition: transform 0.4s ease;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .bee-card:hover img {
-    transform: scale(1.03);
+    transform: scale(1.1);
 }
 
 .bee-info {
-    padding: 1rem 1rem 1.1rem;
+    padding: 1.5rem;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 1rem;
+    flex-grow: 1;
+    position: relative;
+    z-index: 2;
 }
 
 .bee-info h3 {
     margin: 0;
-    font-size: 1.35rem;
+    font-size: 1.5rem;
+    font-weight: 700;
     color: var(--accent-color);
-    line-height: 1.2;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+}
+
+.bee-card:hover .bee-info h3 {
+    color: var(--primary-color);
 }
 
 .bee-metadata {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9rem;
+    gap: 0.6rem;
+    font-size: 0.85rem;
     color: var(--text-color);
-    opacity: 0.9;
-    background: rgba(0, 0, 0, 0.03);
-    border: 1px solid rgba(0, 0, 0, 0.04);
-    padding: 6px 10px;
-    border-radius: 999px;
+    background: rgba(255, 179, 0, 0.08);
+    /* Using amber with low alpha */
+    border: 1px solid rgba(255, 179, 0, 0.15);
+    padding: 6px 14px;
+    border-radius: 50px;
     width: fit-content;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.bee-card:hover .bee-metadata {
+    background: rgba(255, 179, 0, 0.15);
+    transform: translateX(5px);
+}
+
+.bee-metadata i {
+    color: var(--accent-color);
+    font-size: 0.9rem;
 }
 
 /* Modal Premium Redesign */
@@ -1068,19 +1066,9 @@
     }
 
     /* Menos abelhas e menores no mobile para não poluir */
+    /* Decorative bees removed from mobile hero */
     .community-page .hero.hero-bees::before {
-        background-position:
-            12% 30%,
-            88% 26%,
-            24% 80%,
-            80% 72%;
-        background-size: 40px, 36px, 34px, 32px;
-        opacity: 0.2;
-        background-image:
-            url('../../img/Abelhinha_sem_ferrao.png'),
-            url('../../img/Abelhinha_sem_ferrao.png'),
-            url('../../img/Abelhinha_sem_ferrao.png'),
-            url('../../img/Abelhinha_sem_ferrao.png');
+        display: none;
     }
 
     .hero h1 {
@@ -1200,10 +1188,10 @@
 }
 
 .search-container {
-    width: 100%;
-    max-width: 1400px;
+    width: 90%;
+    max-width: 800px;
     max-height: 56px;
-    margin: -20px auto 32px;
+    margin: 4rem auto 5rem;
     position: relative;
     z-index: 10;
     display: flex;

@@ -373,35 +373,7 @@
 <script src="../utils/scroll.js"></script>
 <script src="../components/biblio/biblio.js"></script>
 
-<script>
-    const highContrastButton = document.getElementById('high-contrast');
-    const contentWrapper = document.getElementById('content-wrapper');
-    const navbar = document.getElementById('navbar');
-    const libras_scroll = document.getElementById('scroll');
-    const libras = document.getElementById('libras');
 
-
-    highContrastButton.addEventListener('click', () => {
-        contentWrapper.classList.toggle('high-contrast');
-        navbar.classList.toggle('high-contrast');
-        libras_scroll.classList.toggle('high-contrast')
-        libras.classList.toggle('high-contrast')
-        libras_scroll.style.position = 'fixed';
-        libras.style.position = 'fixed';
-
-        const elements = document.querySelectorAll('.hero, .card, .pepta-section, main, footer, .scroll-to-top, nav, .bar, .auth-content, .auth-tabs, .navbar high-contrast, .navbar-container');
-
-        elements.forEach(element => {
-            if (element.style.border && element.style.borderRadius) {
-                element.style.border = '';
-                element.style.borderRadius = '';
-            } else {
-                element.style.border = '1px solid var(--borda-color)';
-                element.style.borderRadius = '10px';
-            }
-        });
-    });
-</script>
 
 </body>
 </html>

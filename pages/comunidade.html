@@ -412,38 +412,7 @@
     <script src="../utils/scroll.js"></script>
     <script src="../utils/menu-mobile.js"></script>
 
-    <script>
-        const highContrastButton = document.getElementById('high-contrast');
-        const contentWrapper = document.getElementById('content-wrapper');
-        const navbar = document.getElementById('navbar');
-        const libras_scroll = document.getElementById('scroll');
-        const libras = document.getElementById('libras');
 
-
-        highContrastButton.addEventListener('click', () => {
-            contentWrapper.classList.toggle('high-contrast');
-            navbar.classList.toggle('high-contrast');
-            libras_scroll.classList.toggle('high-contrast')
-            libras.classList.toggle('high-contrast')
-            libras_scroll.style.position = 'fixed';
-            libras.style.position = 'fixed';
-            // Seleciona todos os elementos que precisam da borda
-            const elements = document.querySelectorAll('.hero, .card, .pepta-section, main, footer, .scroll-to-top, nav, .bar, .bee-card, .content, .search-bar');
-
-            elements.forEach(element => {
-                if (element.style.border && element.style.borderRadius) {
-                    // Remove a borda e o border-radius se já estiverem aplicados
-                    element.style.border = '';
-                    element.style.borderRadius = '';
-                } else {
-                    // Adiciona o estilo de borda e border-radius
-                    element.style.border = '1px solid var(--borda-color)';
-                    element.style.borderRadius = '10px'; // Ajuste o valor para o desejado
-                }
-            });
-        });
-
-    </script>
 
 
 </body>
